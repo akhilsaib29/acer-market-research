@@ -1,0 +1,1343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ACER · Market Research — Indian Credit Rating Landscape</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600;9..144,700;9..144,800&family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<style>
+  :root {
+    --bg: #0a0a0a;
+    --bg-elev: #131313;
+    --bg-card: #181818;
+    --line: #2a2a2a;
+    --line-soft: #1f1f1f;
+    --text: #f5f1ea;
+    --text-dim: #a8a29b;
+    --text-mute: #6b6660;
+    --accent: #ff6b35;        /* signature orange */
+    --accent-2: #c9a875;      /* gold */
+    --accent-soft: #ff6b3520;
+    --green: #6ec27d;
+    --red: #e25c5c;
+    --yellow: #d9b95c;
+    --serif: 'Fraunces', Georgia, serif;
+    --sans: 'Inter', -apple-system, sans-serif;
+    --mono: 'JetBrains Mono', monospace;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    font-weight: 400;
+    line-height: 1.6;
+    font-size: 16px;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  /* GRID OVERLAY */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(255,255,255,0.015) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.015) 1px, transparent 1px);
+    background-size: 80px 80px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .container { max-width: 1280px; margin: 0 auto; padding: 0 32px; position: relative; z-index: 1; }
+  .container-narrow { max-width: 960px; margin: 0 auto; padding: 0 32px; position: relative; z-index: 1; }
+
+  /* NAV */
+  nav.topbar {
+    position: fixed; top: 0; left: 0; right: 0;
+    background: rgba(10,10,10,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--line-soft);
+    z-index: 100;
+    padding: 16px 0;
+  }
+  nav.topbar .nav-inner {
+    display: flex; align-items: center; justify-content: space-between;
+    max-width: 1280px; margin: 0 auto; padding: 0 32px;
+  }
+  .brand-mark { display: flex; align-items: center; gap: 12px; font-family: var(--serif); font-weight: 600; font-size: 20px; letter-spacing: -0.02em;}
+  .brand-mark .dot { width:10px; height:10px; background: var(--accent); border-radius: 50%; box-shadow: 0 0 12px var(--accent);}
+  .nav-links { display: flex; gap: 28px; font-size: 13px; color: var(--text-dim); }
+  .nav-links a { color: var(--text-dim); text-decoration: none; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--accent); }
+
+  /* HERO */
+  .hero {
+    padding: 180px 0 120px;
+    position: relative;
+    border-bottom: 1px solid var(--line-soft);
+  }
+  .hero-tag {
+    display: inline-flex; align-items: center; gap: 10px;
+    padding: 6px 14px;
+    border: 1px solid var(--line);
+    border-radius: 100px;
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--text-dim);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 32px;
+  }
+  .hero-tag .pulse {
+    width: 6px; height: 6px; background: var(--accent); border-radius: 50%;
+    animation: pulse 2s infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; box-shadow: 0 0 0 0 var(--accent); }
+    50% { opacity: 0.6; box-shadow: 0 0 0 8px transparent; }
+  }
+  .hero h1 {
+    font-family: var(--serif);
+    font-size: clamp(48px, 7vw, 96px);
+    font-weight: 400;
+    line-height: 1.02;
+    letter-spacing: -0.04em;
+    margin-bottom: 32px;
+  }
+  .hero h1 em { font-style: italic; color: var(--accent-2); font-weight: 300; }
+  .hero h1 .accent { color: var(--accent); font-weight: 500; }
+  .hero-sub {
+    font-size: 20px;
+    color: var(--text-dim);
+    max-width: 720px;
+    line-height: 1.5;
+    margin-bottom: 64px;
+  }
+  .hero-meta {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 32px;
+    padding-top: 48px;
+    border-top: 1px solid var(--line);
+  }
+  .meta-item .label {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--text-mute);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+  .meta-item .value {
+    font-family: var(--serif);
+    font-size: 28px;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+  }
+  .meta-item .value.accent { color: var(--accent); }
+
+  /* SECTIONS */
+  section { padding: 120px 0; border-bottom: 1px solid var(--line-soft); position: relative; }
+  .section-label {
+    display: flex; align-items: center; gap: 16px;
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--text-mute);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 32px;
+  }
+  .section-label .line { flex: 1; height: 1px; background: var(--line); max-width: 80px;}
+  .section-title {
+    font-family: var(--serif);
+    font-size: clamp(36px, 5vw, 64px);
+    font-weight: 400;
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+    margin-bottom: 24px;
+    max-width: 900px;
+  }
+  .section-title em { font-style: italic; color: var(--accent-2); }
+  .section-intro {
+    font-size: 18px;
+    color: var(--text-dim);
+    max-width: 700px;
+    margin-bottom: 64px;
+    line-height: 1.6;
+  }
+
+  /* LANDSCAPE OVERVIEW */
+  .landscape-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 64px;
+    align-items: start;
+  }
+  .chart-card {
+    background: var(--bg-card);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 32px;
+  }
+  .chart-card h3 {
+    font-family: var(--serif);
+    font-size: 22px;
+    font-weight: 500;
+    margin-bottom: 8px;
+  }
+  .chart-card .note {
+    font-size: 13px;
+    color: var(--text-mute);
+    margin-bottom: 24px;
+  }
+  .insight-list {
+    display: flex; flex-direction: column; gap: 24px;
+  }
+  .insight {
+    padding: 24px;
+    border-left: 2px solid var(--accent);
+    background: linear-gradient(90deg, rgba(255,107,53,0.04), transparent);
+  }
+  .insight .num {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--accent);
+    letter-spacing: 0.15em;
+    margin-bottom: 8px;
+  }
+  .insight h4 {
+    font-family: var(--serif);
+    font-size: 20px;
+    font-weight: 500;
+    margin-bottom: 8px;
+    color: var(--text);
+  }
+  .insight p { font-size: 14px; color: var(--text-dim); }
+
+  /* AGENCY CARDS */
+  .agency-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+  }
+  .agency-card {
+    background: var(--bg-card);
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    overflow: hidden;
+    transition: all 0.3s ease;
+    position: relative;
+  }
+  .agency-card:hover { border-color: var(--accent); transform: translateY(-4px); }
+  .agency-card.full { grid-column: span 2; }
+  .agency-header {
+    padding: 28px 32px;
+    border-bottom: 1px solid var(--line);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .agency-logo-wrap { display: flex; align-items: center; gap: 16px;}
+  .agency-mock-logo {
+    width: 48px; height: 48px;
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-family: var(--serif);
+    font-weight: 700;
+    font-size: 18px;
+    color: white;
+  }
+  .agency-name { font-family: var(--serif); font-size: 28px; font-weight: 500; letter-spacing: -0.02em;}
+  .agency-tag { font-family: var(--mono); font-size: 11px; color: var(--text-mute); text-transform: uppercase; letter-spacing: 0.1em;}
+  .agency-share {
+    text-align: right;
+  }
+  .agency-share .pct { font-family: var(--serif); font-size: 32px; font-weight: 500; color: var(--accent-2);}
+  .agency-share .lbl { font-family: var(--mono); font-size: 10px; color: var(--text-mute); letter-spacing: 0.1em; text-transform: uppercase;}
+
+  .agency-body { padding: 28px 32px; }
+  .agency-blurb {
+    font-size: 14px;
+    color: var(--text-dim);
+    margin-bottom: 24px;
+    line-height: 1.6;
+  }
+  .agency-meta-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-bottom: 24px;
+    padding: 16px;
+    background: var(--bg-elev);
+    border-radius: 10px;
+  }
+  .agency-meta-row .item .k { font-family: var(--mono); font-size: 10px; color: var(--text-mute); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 4px;}
+  .agency-meta-row .item .v { font-size: 13px; color: var(--text); font-weight: 500;}
+
+  .pros-cons {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+  .pros, .cons {
+    border-radius: 10px;
+    padding: 18px;
+  }
+  .pros { background: rgba(110,194,125,0.06); border: 1px solid rgba(110,194,125,0.2);}
+  .cons { background: rgba(226,92,92,0.06); border: 1px solid rgba(226,92,92,0.2);}
+  .pros h5, .cons h5 {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .pros h5 { color: var(--green); }
+  .cons h5 { color: var(--red); }
+  .pros ul, .cons ul { list-style: none; }
+  .pros li, .cons li {
+    font-size: 13px;
+    color: var(--text-dim);
+    padding: 6px 0;
+    line-height: 1.5;
+    position: relative;
+    padding-left: 16px;
+  }
+  .pros li::before { content: '+'; position: absolute; left: 0; color: var(--green); font-weight: 700;}
+  .cons li::before { content: '−'; position: absolute; left: 0; color: var(--red); font-weight: 700;}
+
+  .brand-teardown {
+    margin-top: 24px;
+    padding-top: 24px;
+    border-top: 1px dashed var(--line);
+  }
+  .brand-teardown h5 {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--text-mute);
+    margin-bottom: 14px;
+  }
+  .swatches { display: flex; gap: 10px; margin-bottom: 14px;}
+  .swatch {
+    width: 36px; height: 36px;
+    border-radius: 6px;
+    border: 1px solid var(--line);
+    position: relative;
+  }
+  .swatch::after {
+    content: attr(data-hex);
+    position: absolute;
+    bottom: -18px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-family: var(--mono);
+    font-size: 9px;
+    color: var(--text-mute);
+    white-space: nowrap;
+  }
+  .brand-attrs { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 24px;}
+  .brand-attrs .ba .k { font-family: var(--mono); font-size: 10px; color: var(--text-mute); text-transform: uppercase; letter-spacing: 0.1em;}
+  .brand-attrs .ba .v { font-size: 13px; color: var(--text); margin-top: 2px;}
+
+  /* COMPARISON MATRIX */
+  .matrix-wrap {
+    background: var(--bg-card);
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    overflow: hidden;
+  }
+  table.matrix {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+  }
+  table.matrix th, table.matrix td {
+    padding: 18px 20px;
+    text-align: left;
+    border-bottom: 1px solid var(--line-soft);
+  }
+  table.matrix th {
+    background: var(--bg-elev);
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--text-mute);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    font-weight: 500;
+  }
+  table.matrix th:first-child, table.matrix td:first-child { padding-left: 32px;}
+  table.matrix td.name { font-family: var(--serif); font-size: 18px; color: var(--text); font-weight: 500;}
+  table.matrix td.score { font-family: var(--mono); }
+  .pill { display: inline-block; padding: 3px 10px; border-radius: 100px; font-family: var(--mono); font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase;}
+  .pill.hi { background: rgba(110,194,125,0.15); color: var(--green);}
+  .pill.mid { background: rgba(217,185,92,0.15); color: var(--yellow);}
+  .pill.lo { background: rgba(226,92,92,0.15); color: var(--red);}
+
+  /* INDUSTRY PAIN POINTS */
+  .pain-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+  .pain-card {
+    background: var(--bg-card);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 32px;
+    position: relative;
+    transition: all 0.3s;
+  }
+  .pain-card:hover { border-color: var(--red); }
+  .pain-num {
+    font-family: var(--serif);
+    font-size: 64px;
+    font-weight: 300;
+    color: var(--accent);
+    line-height: 1;
+    margin-bottom: 20px;
+    letter-spacing: -0.04em;
+  }
+  .pain-card h4 {
+    font-family: var(--serif);
+    font-size: 22px;
+    font-weight: 500;
+    margin-bottom: 12px;
+    letter-spacing: -0.02em;
+  }
+  .pain-card p { font-size: 14px; color: var(--text-dim); line-height: 1.6;}
+  .pain-card .quote {
+    margin-top: 16px;
+    padding-top: 16px;
+    border-top: 1px dashed var(--line);
+    font-style: italic;
+    font-size: 12px;
+    color: var(--text-mute);
+  }
+
+  /* OPPORTUNITIES (white space for ACER) */
+  .opp-section { background: linear-gradient(180deg, transparent, rgba(255,107,53,0.02)); }
+  .opp-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+  }
+  .opp-card {
+    background: var(--bg-card);
+    border: 1px solid var(--accent);
+    border-radius: 16px;
+    padding: 36px;
+    position: relative;
+    overflow: hidden;
+  }
+  .opp-card::before {
+    content: '';
+    position: absolute;
+    top: -50%; right: -50%;
+    width: 300px; height: 300px;
+    background: radial-gradient(circle, var(--accent-soft), transparent 70%);
+  }
+  .opp-card .icon {
+    width: 48px; height: 48px; border-radius: 10px;
+    background: var(--accent-soft);
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 20px;
+    position: relative; z-index: 1;
+  }
+  .opp-card h4 {
+    font-family: var(--serif);
+    font-size: 24px;
+    font-weight: 500;
+    margin-bottom: 12px;
+    position: relative; z-index: 1;
+  }
+  .opp-card p { font-size: 14px; color: var(--text-dim); position: relative; z-index: 1;}
+  .opp-tag {
+    display: inline-block;
+    margin-top: 16px;
+    padding: 4px 12px;
+    background: var(--accent);
+    color: var(--bg);
+    border-radius: 100px;
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    font-weight: 600;
+    position: relative; z-index: 1;
+  }
+
+  /* ACER POSITIONING TEASER */
+  .acer-section {
+    background: linear-gradient(135deg, rgba(255,107,53,0.04), transparent 50%);
+    padding: 160px 0;
+  }
+  .acer-hero h2 {
+    font-family: var(--serif);
+    font-size: clamp(48px, 6vw, 80px);
+    font-weight: 400;
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+    margin-bottom: 32px;
+  }
+  .acer-hero h2 em { font-style: italic; color: var(--accent); font-weight: 300;}
+  .acer-hero p {
+    font-size: 18px;
+    color: var(--text-dim);
+    max-width: 600px;
+    margin-bottom: 48px;
+  }
+  .acer-pillars { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; margin-top: 64px;}
+  .pillar {
+    border-top: 2px solid var(--accent);
+    padding-top: 20px;
+  }
+  .pillar .n { font-family: var(--mono); font-size: 11px; color: var(--accent); letter-spacing: 0.15em; margin-bottom: 12px;}
+  .pillar h5 { font-family: var(--serif); font-size: 20px; font-weight: 500; margin-bottom: 8px;}
+  .pillar p { font-size: 13px; color: var(--text-dim);}
+
+  /* FOOTER */
+  footer {
+    padding: 80px 0 60px;
+    border-top: 1px solid var(--line);
+    text-align: center;
+  }
+  footer .lockup {
+    font-family: var(--serif);
+    font-size: 56px;
+    font-weight: 400;
+    letter-spacing: -0.04em;
+    margin-bottom: 12px;
+  }
+  footer .lockup .dot { color: var(--accent);}
+  footer .tagline {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--text-mute);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin-bottom: 48px;
+  }
+  footer .credits { font-size: 12px; color: var(--text-mute);}
+
+  /* RESPONSIVE */
+  @media (max-width: 900px) {
+    .hero-meta { grid-template-columns: repeat(2, 1fr); gap: 24px;}
+    .landscape-grid { grid-template-columns: 1fr;}
+    .agency-grid { grid-template-columns: 1fr;}
+    .agency-card.full { grid-column: span 1;}
+    .pain-grid { grid-template-columns: 1fr;}
+    .opp-grid { grid-template-columns: 1fr;}
+    .acer-pillars { grid-template-columns: repeat(2, 1fr);}
+    .nav-links { display: none;}
+    table.matrix { font-size: 11px;}
+    table.matrix th, table.matrix td { padding: 12px 10px;}
+    table.matrix th:first-child, table.matrix td:first-child { padding-left: 16px;}
+  }
+</style>
+</head>
+<body>
+
+<nav class="topbar">
+  <div class="nav-inner">
+    <div class="brand-mark"><span class="dot"></span>ACER · Research</div>
+    <div class="nav-links">
+      <a href="#landscape">Landscape</a>
+      <a href="#agencies">Agencies</a>
+      <a href="#matrix">Compare</a>
+      <a href="#painpoints">Pain points</a>
+      <a href="#opportunity">Opportunity</a>
+      <a href="#acer">ACER</a>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="container">
+    <div class="hero-tag"><span class="pulse"></span>Phase 01 · Market Research · May 2026</div>
+    <h1>
+      Before we build <em>ACER</em>,<br>
+      we mapped the <span class="accent">trust gap</span><br>
+      in India's ratings industry.
+    </h1>
+    <p class="hero-sub">
+      A teardown of seven Indian credit rating agencies — their USPs, pain points, brand DNA, and the white space waiting for a new kind of credit voice.
+    </p>
+    <div class="hero-meta">
+      <div class="meta-item">
+        <div class="label">Agencies analysed</div>
+        <div class="value">07</div>
+      </div>
+      <div class="meta-item">
+        <div class="label">Industry size (FY25)</div>
+        <div class="value accent">₹1,400 Cr+</div>
+      </div>
+      <div class="meta-item">
+        <div class="label">Trust deficit since</div>
+        <div class="value">2018</div>
+      </div>
+      <div class="meta-item">
+        <div class="label">CRISIL market share</div>
+        <div class="value">~65%</div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- LANDSCAPE -->
+<section id="landscape">
+  <div class="container">
+    <div class="section-label"><span class="line"></span>01 · Landscape</div>
+    <h2 class="section-title">A market dominated by <em>three giants</em>, haunted by one crisis.</h2>
+    <p class="section-intro">
+      India has seven SEBI-registered credit rating agencies. Three are foreign-owned (CRISIL/S&P, ICRA/Moody's, India Ratings/Fitch). Together they command ~85% of the market — and carry the scars of every major default since IL&FS.
+    </p>
+
+    <div class="landscape-grid">
+      <div class="chart-card">
+        <h3>Estimated market share, FY25</h3>
+        <p class="note">Indian credit rating industry · revenue-based · approximate</p>
+        <canvas id="marketShareChart" height="280"></canvas>
+      </div>
+      <div class="insight-list">
+        <div class="insight">
+          <div class="num">INSIGHT 01</div>
+          <h4>Foreign DNA, Indian face</h4>
+          <p>The big three (CRISIL, ICRA, India Ratings) are all subsidiaries of S&P, Moody's, and Fitch respectively. Their credibility is borrowed; their methodologies are imported.</p>
+        </div>
+        <div class="insight">
+          <div class="num">INSIGHT 02</div>
+          <h4>The IL&FS shadow still lingers</h4>
+          <p>IL&FS was rated AAA days before it collapsed in 2018. Reliance Capital, DHFL, and Zee followed. Investors no longer treat a rating as gospel — they treat it as a starting point.</p>
+        </div>
+        <div class="insight">
+          <div class="num">INSIGHT 03</div>
+          <h4>Issuer-pays model is the elephant</h4>
+          <p>Every Indian CRA is paid by the company it rates. SEBI's 2024 reforms tightened timelines but didn't touch this structural conflict — leaving room for a model-disruptor.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- AGENCIES -->
+<section id="agencies">
+  <div class="container">
+    <div class="section-label"><span class="line"></span>02 · Agency Teardowns</div>
+    <h2 class="section-title">Seven agencies, seven <em>brand stories</em>.</h2>
+    <p class="section-intro">
+      Each card breaks down what the agency stands for, what it does well, where it bleeds — and how its brand looks and feels. A founder's-eye view of the competition.
+    </p>
+
+    <div class="agency-grid">
+
+      <!-- CRISIL -->
+      <article class="agency-card full">
+        <div class="agency-header">
+          <div class="agency-logo-wrap">
+            <div class="agency-mock-logo" style="background: linear-gradient(135deg, #c8102e, #8a0a1f);">C</div>
+            <div>
+              <div class="agency-name">CRISIL</div>
+              <div class="agency-tag">S&P Global · Mumbai · 1987</div>
+            </div>
+          </div>
+          <div class="agency-share">
+            <div class="pct">~65%</div>
+            <div class="lbl">Market share</div>
+          </div>
+        </div>
+        <div class="agency-body">
+          <p class="agency-blurb">
+            The pioneer. CRISIL effectively invented credit rating in India and remains the category-defining brand — the "Xerox" of ratings. Mutual funds use "CRISIL-rated" as their own USP. Owned 67% by S&P Global, it has 4,600+ employees and FY25 market cap of ~₹23,400 Cr.
+          </p>
+          <div class="agency-meta-row">
+            <div class="item"><div class="k">Founded</div><div class="v">1987</div></div>
+            <div class="item"><div class="k">Parent</div><div class="v">S&P Global (67%)</div></div>
+            <div class="item"><div class="k">Positioning</div><div class="v">Pioneer · Default benchmark</div></div>
+          </div>
+          <div class="pros-cons">
+            <div class="pros">
+              <h5>USPs · Strengths</h5>
+              <ul>
+                <li>First-mover monopoly on brand recall — synonymous with credit rating</li>
+                <li>SME rating product priced for small enterprises (globally unique)</li>
+                <li>Deepest research & analytics arm beyond just ratings</li>
+                <li>S&P methodology backing = institutional credibility</li>
+                <li>Widest coverage: corporates, SMEs, governments, infra, ESG</li>
+              </ul>
+            </div>
+            <div class="cons">
+              <h5>Pain points · Weaknesses</h5>
+              <ul>
+                <li>Carried IL&FS AAA rating until weeks before default</li>
+                <li>Perceived as bureaucratic, slow turnaround for issuers</li>
+                <li>Premium pricing locks out smaller corporates</li>
+                <li>Brand feels corporate-establishment, not modern</li>
+                <li>Visual identity dated — last refresh feels mid-2010s</li>
+              </ul>
+            </div>
+          </div>
+          <div class="brand-teardown">
+            <h5>Brand DNA · Visual fingerprint</h5>
+            <div class="swatches">
+              <div class="swatch" style="background:#c8102e" data-hex="#C8102E"></div>
+              <div class="swatch" style="background:#1a1a1a" data-hex="#1A1A1A"></div>
+              <div class="swatch" style="background:#ffffff" data-hex="#FFFFFF"></div>
+              <div class="swatch" style="background:#5b6770" data-hex="#5B6770"></div>
+            </div>
+            <div class="brand-attrs">
+              <div class="ba"><div class="k">Typography</div><div class="v">Sans-serif, condensed wordmark</div></div>
+              <div class="ba"><div class="k">Tone</div><div class="v">Institutional, authoritative</div></div>
+              <div class="ba"><div class="k">Personality</div><div class="v">The senior banker</div></div>
+              <div class="ba"><div class="k">Audience signal</div><div class="v">"We're old money, trust us"</div></div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- ICRA -->
+      <article class="agency-card">
+        <div class="agency-header">
+          <div class="agency-logo-wrap">
+            <div class="agency-mock-logo" style="background: linear-gradient(135deg, #003a70, #001a40);">I</div>
+            <div>
+              <div class="agency-name">ICRA</div>
+              <div class="agency-tag">Moody's · Gurgaon · 1991</div>
+            </div>
+          </div>
+          <div class="agency-share">
+            <div class="pct">~13%</div>
+            <div class="lbl">Market share</div>
+          </div>
+        </div>
+        <div class="agency-body">
+          <p class="agency-blurb">
+            The "almost-CRISIL." Moody's owns 51.86%. FY25 revenue of ₹498 Cr (+11.6% YoY). Strong in mutual fund and corporate ratings. Brand feels like a slightly more academic, slightly less famous version of CRISIL.
+          </p>
+          <div class="agency-meta-row">
+            <div class="item"><div class="k">Founded</div><div class="v">1991</div></div>
+            <div class="item"><div class="k">Parent</div><div class="v">Moody's (51.86%)</div></div>
+            <div class="item"><div class="k">Positioning</div><div class="v">Analytical · Methodology-led</div></div>
+          </div>
+          <div class="pros-cons">
+            <div class="pros">
+              <h5>USPs · Strengths</h5>
+              <ul>
+                <li>Moody's global methodology transfer</li>
+                <li>Strong research arm (ICRA Research)</li>
+                <li>Respected for mutual fund and bank ratings</li>
+              </ul>
+            </div>
+            <div class="cons">
+              <h5>Pain points · Weaknesses</h5>
+              <ul>
+                <li>Forever the #2 — no distinct identity vs CRISIL</li>
+                <li>2019 internal whistleblower issue over IL&FS ratings</li>
+                <li>Brand feels colourless, low recall outside finance</li>
+              </ul>
+            </div>
+          </div>
+          <div class="brand-teardown">
+            <h5>Brand DNA · Visual fingerprint</h5>
+            <div class="swatches">
+              <div class="swatch" style="background:#003a70" data-hex="#003A70"></div>
+              <div class="swatch" style="background:#0072ce" data-hex="#0072CE"></div>
+              <div class="swatch" style="background:#ffffff" data-hex="#FFFFFF"></div>
+            </div>
+            <div class="brand-attrs">
+              <div class="ba"><div class="k">Typography</div><div class="v">Bold sans, italic accent</div></div>
+              <div class="ba"><div class="k">Tone</div><div class="v">Analytical, restrained</div></div>
+              <div class="ba"><div class="k">Personality</div><div class="v">The quiet PhD</div></div>
+              <div class="ba"><div class="k">Audience signal</div><div class="v">"Methodology over marketing"</div></div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- CARE / CareEdge -->
+      <article class="agency-card">
+        <div class="agency-header">
+          <div class="agency-logo-wrap">
+            <div class="agency-mock-logo" style="background: linear-gradient(135deg, #0072bc, #003d6b);">CE</div>
+            <div>
+              <div class="agency-name">CareEdge</div>
+              <div class="agency-tag">Indian · Mumbai · 1993</div>
+            </div>
+          </div>
+          <div class="agency-share">
+            <div class="pct">~12%</div>
+            <div class="lbl">Market share</div>
+          </div>
+        </div>
+        <div class="agency-body">
+          <p class="agency-blurb">
+            The Indian-owned challenger (formerly CARE Ratings, rebranded to CareEdge). India's #2-by-revenue and the only big domestic player. Market share has slipped from ~6% to ~3.75% over five years — a brand losing momentum. Recently expanded to global markets via CareEdge Global.
+          </p>
+          <div class="agency-meta-row">
+            <div class="item"><div class="k">Founded</div><div class="v">1993</div></div>
+            <div class="item"><div class="k">Parent</div><div class="v">Indian (listed)</div></div>
+            <div class="item"><div class="k">Positioning</div><div class="v">Indian alternative · BFSI/Infra</div></div>
+          </div>
+          <div class="pros-cons">
+            <div class="pros">
+              <h5>USPs · Strengths</h5>
+              <ul>
+                <li>Only Indian-owned scale player — patriotic narrative</li>
+                <li>Strong in BFSI and infra ratings</li>
+                <li>Research & analytics is 20% of revenue (diversified)</li>
+              </ul>
+            </div>
+            <div class="cons">
+              <h5>Pain points · Weaknesses</h5>
+              <ul>
+                <li>Eroding market share despite the rebrand</li>
+                <li>Rated IL&FS, DHFL, Reliance Capital — credibility hits</li>
+                <li>"CareEdge" rename hasn't moved perception meaningfully</li>
+                <li>Stuck between CRISIL's brand and Acuité's hunger</li>
+              </ul>
+            </div>
+          </div>
+          <div class="brand-teardown">
+            <h5>Brand DNA · Visual fingerprint</h5>
+            <div class="swatches">
+              <div class="swatch" style="background:#0072bc" data-hex="#0072BC"></div>
+              <div class="swatch" style="background:#f37021" data-hex="#F37021"></div>
+              <div class="swatch" style="background:#1d1d1d" data-hex="#1D1D1D"></div>
+            </div>
+            <div class="brand-attrs">
+              <div class="ba"><div class="k">Typography</div><div class="v">Friendly sans, rounded</div></div>
+              <div class="ba"><div class="k">Tone</div><div class="v">Approachable, mid-market</div></div>
+              <div class="ba"><div class="k">Personality</div><div class="v">The relationship banker</div></div>
+              <div class="ba"><div class="k">Audience signal</div><div class="v">"Made in India, made for you"</div></div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- India Ratings -->
+      <article class="agency-card">
+        <div class="agency-header">
+          <div class="agency-logo-wrap">
+            <div class="agency-mock-logo" style="background: linear-gradient(135deg, #003366, #001a33);">IR</div>
+            <div>
+              <div class="agency-name">India Ratings</div>
+              <div class="agency-tag">Fitch · Mumbai · 1995</div>
+            </div>
+          </div>
+          <div class="agency-share">
+            <div class="pct">~8%</div>
+            <div class="lbl">Market share</div>
+          </div>
+        </div>
+        <div class="agency-body">
+          <p class="agency-blurb">
+            Fitch's Indian arm. Quietly competent but invisible in popular discourse. Uses the unique "IND AAA / IND AA" notation to differentiate. Strong in fixed-income but no consumer brand presence at all.
+          </p>
+          <div class="agency-meta-row">
+            <div class="item"><div class="k">Founded</div><div class="v">1995</div></div>
+            <div class="item"><div class="k">Parent</div><div class="v">Fitch (100%)</div></div>
+            <div class="item"><div class="k">Positioning</div><div class="v">Fixed-income specialist</div></div>
+          </div>
+          <div class="pros-cons">
+            <div class="pros">
+              <h5>USPs · Strengths</h5>
+              <ul>
+                <li>Distinctive "IND" rating prefix — instant recognition</li>
+                <li>Fitch methodology pedigree</li>
+                <li>Quiet credibility in bond markets</li>
+              </ul>
+            </div>
+            <div class="cons">
+              <h5>Pain points · Weaknesses</h5>
+              <ul>
+                <li>Zero brand presence outside fixed-income desks</li>
+                <li>No retail / SME story</li>
+                <li>Smallest of the Big-3-affiliated agencies</li>
+                <li>Brand visual identity feels government-document-grade</li>
+              </ul>
+            </div>
+          </div>
+          <div class="brand-teardown">
+            <h5>Brand DNA · Visual fingerprint</h5>
+            <div class="swatches">
+              <div class="swatch" style="background:#003366" data-hex="#003366"></div>
+              <div class="swatch" style="background:#666666" data-hex="#666666"></div>
+              <div class="swatch" style="background:#ffffff" data-hex="#FFFFFF"></div>
+            </div>
+            <div class="brand-attrs">
+              <div class="ba"><div class="k">Typography</div><div class="v">Plain sans, no character</div></div>
+              <div class="ba"><div class="k">Tone</div><div class="v">Technical, dry</div></div>
+              <div class="ba"><div class="k">Personality</div><div class="v">The civil servant</div></div>
+              <div class="ba"><div class="k">Audience signal</div><div class="v">"Built for the bond desk"</div></div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Acuite -->
+      <article class="agency-card">
+        <div class="agency-header">
+          <div class="agency-logo-wrap">
+            <div class="agency-mock-logo" style="background: linear-gradient(135deg, #00a651, #00703c);">A</div>
+            <div>
+              <div class="agency-name">Acuité</div>
+              <div class="agency-tag">SIDBI/D&B · Mumbai · 2005</div>
+            </div>
+          </div>
+          <div class="agency-share">
+            <div class="pct">~4%</div>
+            <div class="lbl">Market share</div>
+          </div>
+        </div>
+        <div class="agency-body">
+          <p class="agency-blurb">
+            Formerly SMERA (SME Rating Agency of India). Rebranded to Acuité in 2018 to shed the SME-only image. Joint venture between SIDBI, D&B, Standard Chartered, ICICI. The most ambitious challenger brand — modern logo, modern tone, but limited reach.
+          </p>
+          <div class="agency-meta-row">
+            <div class="item"><div class="k">Founded</div><div class="v">2005 (rebranded 2018)</div></div>
+            <div class="item"><div class="k">Parent</div><div class="v">SIDBI + D&B JV</div></div>
+            <div class="item"><div class="k">Positioning</div><div class="v">SME-first, full-service ambition</div></div>
+          </div>
+          <div class="pros-cons">
+            <div class="pros">
+              <h5>USPs · Strengths</h5>
+              <ul>
+                <li>60,000+ rated MSMEs — largest SME network</li>
+                <li>Strongest brand modernisation play of any CRA</li>
+                <li>Government-backed credibility (SIDBI)</li>
+              </ul>
+            </div>
+            <div class="cons">
+              <h5>Pain points · Weaknesses</h5>
+              <ul>
+                <li>SMERA legacy — still seen as "SME-only" by issuers</li>
+                <li>Limited large-corporate mandates</li>
+                <li>Brand modernisation hasn't translated to share</li>
+              </ul>
+            </div>
+          </div>
+          <div class="brand-teardown">
+            <h5>Brand DNA · Visual fingerprint</h5>
+            <div class="swatches">
+              <div class="swatch" style="background:#00a651" data-hex="#00A651"></div>
+              <div class="swatch" style="background:#1d1d1d" data-hex="#1D1D1D"></div>
+              <div class="swatch" style="background:#f5f5f5" data-hex="#F5F5F5"></div>
+            </div>
+            <div class="brand-attrs">
+              <div class="ba"><div class="k">Typography</div><div class="v">Modern geometric sans</div></div>
+              <div class="ba"><div class="k">Tone</div><div class="v">Fresh, ambitious</div></div>
+              <div class="ba"><div class="k">Personality</div><div class="v">The fintech hopeful</div></div>
+              <div class="ba"><div class="k">Audience signal</div><div class="v">"The challenger"</div></div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Brickwork -->
+      <article class="agency-card">
+        <div class="agency-header">
+          <div class="agency-logo-wrap">
+            <div class="agency-mock-logo" style="background: linear-gradient(135deg, #8b3a1d, #4d1f0d);">B</div>
+            <div>
+              <div class="agency-name">Brickwork</div>
+              <div class="agency-tag">Indian · Bengaluru · 2007</div>
+            </div>
+          </div>
+          <div class="agency-share">
+            <div class="pct">&lt;2%</div>
+            <div class="lbl">Market share</div>
+          </div>
+        </div>
+        <div class="agency-body">
+          <p class="agency-blurb">
+            The cautionary tale. SEBI ordered Brickwork to wind down in October 2022 over due-diligence failures in rating IL&FS, Coffee Day, Reliance Capital, and Sintex BAPL. SEBI partly reversed the order in 2023, but the reputational damage is permanent.
+          </p>
+          <div class="agency-meta-row">
+            <div class="item"><div class="k">Founded</div><div class="v">2007</div></div>
+            <div class="item"><div class="k">Status</div><div class="v">Operating, restricted</div></div>
+            <div class="item"><div class="k">Positioning</div><div class="v">Damaged · Mid-tier</div></div>
+          </div>
+          <div class="pros-cons">
+            <div class="pros">
+              <h5>USPs · Strengths</h5>
+              <ul>
+                <li>Faster turnaround than the big 3 (historically)</li>
+                <li>Lower fees</li>
+              </ul>
+            </div>
+            <div class="cons">
+              <h5>Pain points · Weaknesses</h5>
+              <ul>
+                <li>SEBI's October 2022 winding-up order — permanent reputational damage</li>
+                <li>Conflict of interest: same person on analytics + biz dev</li>
+                <li>Issued revised ratings 7–14 days after public defaults</li>
+                <li>Brand now toxic for fresh mandates</li>
+              </ul>
+            </div>
+          </div>
+          <div class="brand-teardown">
+            <h5>Brand DNA · Visual fingerprint</h5>
+            <div class="swatches">
+              <div class="swatch" style="background:#8b3a1d" data-hex="#8B3A1D"></div>
+              <div class="swatch" style="background:#d4a574" data-hex="#D4A574"></div>
+              <div class="swatch" style="background:#1d1d1d" data-hex="#1D1D1D"></div>
+            </div>
+            <div class="brand-attrs">
+              <div class="ba"><div class="k">Typography</div><div class="v">Serif wordmark (literal "brick")</div></div>
+              <div class="ba"><div class="k">Tone</div><div class="v">Old-world, fading</div></div>
+              <div class="ba"><div class="k">Personality</div><div class="v">The compromised veteran</div></div>
+              <div class="ba"><div class="k">Audience signal</div><div class="v">"Solid" — undermined by reality</div></div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Infomerics -->
+      <article class="agency-card full">
+        <div class="agency-header">
+          <div class="agency-logo-wrap">
+            <div class="agency-mock-logo" style="background: linear-gradient(135deg, #4a5d8f, #2a3d5f);">IN</div>
+            <div>
+              <div class="agency-name">Infomerics</div>
+              <div class="agency-tag">Indian · New Delhi · 1986</div>
+            </div>
+          </div>
+          <div class="agency-share">
+            <div class="pct">&lt;2%</div>
+            <div class="lbl">Market share</div>
+          </div>
+        </div>
+        <div class="agency-body">
+          <p class="agency-blurb">
+            The smallest SEBI-registered CRA. Largely invisible. Focused on SME ratings and bank loan ratings for smaller issuers. Brand identity is functionally non-existent — looks like a government PSU website circa 2008.
+          </p>
+          <div class="pros-cons">
+            <div class="pros">
+              <h5>USPs · Strengths</h5>
+              <ul>
+                <li>Cheap, fast for SME ratings</li>
+                <li>Niche play on MSME segment</li>
+                <li>No major rating-failure scandals</li>
+              </ul>
+            </div>
+            <div class="cons">
+              <h5>Pain points · Weaknesses</h5>
+              <ul>
+                <li>Negligible brand recognition</li>
+                <li>Visual identity is unmemorable, dated</li>
+                <li>No story, no proposition, no presence</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- COMPARISON MATRIX -->
+<section id="matrix">
+  <div class="container">
+    <div class="section-label"><span class="line"></span>03 · Comparison Matrix</div>
+    <h2 class="section-title">Scored across the dimensions that <em>matter for ACER</em>.</h2>
+    <p class="section-intro">
+      A heuristic scorecard. Brand strength, trust, digital experience, transparency, and modernity — graded High / Mid / Low based on our research.
+    </p>
+    <div class="matrix-wrap">
+      <table class="matrix">
+        <thead>
+          <tr>
+            <th>Agency</th>
+            <th>Brand strength</th>
+            <th>Trust post-IL&FS</th>
+            <th>Digital UX</th>
+            <th>Transparency</th>
+            <th>Visual modernity</th>
+            <th>Niche focus</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="name">CRISIL</td>
+            <td><span class="pill hi">High</span></td>
+            <td><span class="pill mid">Mid</span></td>
+            <td><span class="pill mid">Mid</span></td>
+            <td><span class="pill mid">Mid</span></td>
+            <td><span class="pill lo">Low</span></td>
+            <td>Full-spectrum</td>
+          </tr>
+          <tr>
+            <td class="name">ICRA</td>
+            <td><span class="pill mid">Mid</span></td>
+            <td><span class="pill mid">Mid</span></td>
+            <td><span class="pill lo">Low</span></td>
+            <td><span class="pill mid">Mid</span></td>
+            <td><span class="pill lo">Low</span></td>
+            <td>Mutual funds, banks</td>
+          </tr>
+          <tr>
+            <td class="name">CareEdge</td>
+            <td><span class="pill mid">Mid</span></td>
+            <td><span class="pill lo">Low</span></td>
+            <td><span class="pill mid">Mid</span></td>
+            <td><span class="pill mid">Mid</span></td>
+            <td><span class="pill mid">Mid</span></td>
+            <td>BFSI, infra</td>
+          </tr>
+          <tr>
+            <td class="name">India Ratings</td>
+            <td><span class="pill lo">Low</span></td>
+            <td><span class="pill mid">Mid</span></td>
+            <td><span class="pill lo">Low</span></td>
+            <td><span class="pill mid">Mid</span></td>
+            <td><span class="pill lo">Low</span></td>
+            <td>Fixed income</td>
+          </tr>
+          <tr>
+            <td class="name">Acuité</td>
+            <td><span class="pill lo">Low</span></td>
+            <td><span class="pill mid">Mid</span></td>
+            <td><span class="pill mid">Mid</span></td>
+            <td><span class="pill mid">Mid</span></td>
+            <td><span class="pill hi">High</span></td>
+            <td>SME / MSME</td>
+          </tr>
+          <tr>
+            <td class="name">Brickwork</td>
+            <td><span class="pill lo">Low</span></td>
+            <td><span class="pill lo">Low</span></td>
+            <td><span class="pill lo">Low</span></td>
+            <td><span class="pill lo">Low</span></td>
+            <td><span class="pill lo">Low</span></td>
+            <td>Damaged</td>
+          </tr>
+          <tr>
+            <td class="name">Infomerics</td>
+            <td><span class="pill lo">Low</span></td>
+            <td><span class="pill mid">Mid</span></td>
+            <td><span class="pill lo">Low</span></td>
+            <td><span class="pill lo">Low</span></td>
+            <td><span class="pill lo">Low</span></td>
+            <td>SME bank loans</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- INDUSTRY PAIN POINTS -->
+<section id="painpoints">
+  <div class="container">
+    <div class="section-label"><span class="line"></span>04 · Industry-wide pain points</div>
+    <h2 class="section-title">Six structural cracks <em>every Indian CRA</em> shares.</h2>
+    <p class="section-intro">
+      These are not bugs — they are features of the current industry. Each one is a doorway for a brand willing to walk through it.
+    </p>
+
+    <div class="pain-grid">
+      <div class="pain-card">
+        <div class="pain-num">01</div>
+        <h4>The issuer-pays conflict</h4>
+        <p>Every CRA is paid by the company it rates. SEBI's 2024 reforms tightened timelines but did not address the structural conflict.</p>
+        <div class="quote">"Agencies fail to downgrade troubled firms until they're on the verge of bankruptcy."</div>
+      </div>
+      <div class="pain-card">
+        <div class="pain-num">02</div>
+        <h4>The IL&FS trust hangover</h4>
+        <p>IL&FS held AAA ratings days before default. Then DHFL, Reliance Capital, Zee, Sintex. Investors no longer treat ratings as gospel.</p>
+        <div class="quote">"Ratings are now treated as a starting point, not the answer."</div>
+      </div>
+      <div class="pain-card">
+        <div class="pain-num">03</div>
+        <h4>Sluggish digital experience</h4>
+        <p>Every CRA's website looks like a 2014 mutual fund portal. No real-time dashboards. No issuer self-serve. No transparency layer.</p>
+        <div class="quote">"You can't subscribe to a rating watchlist in 2026. You email a PDF."</div>
+      </div>
+      <div class="pain-card">
+        <div class="pain-num">04</div>
+        <h4>Brand fatigue & sameness</h4>
+        <p>Every Indian CRA uses dark blue, sans-serif logos, "trust, accuracy, integrity" copy. They are visually indistinguishable. There is no <em>voice</em>.</p>
+        <div class="quote">"Six of seven could swap logos and no issuer would notice."</div>
+      </div>
+      <div class="pain-card">
+        <div class="pain-num">05</div>
+        <h4>SME / MSME underserved</h4>
+        <p>India has 60M+ MSMEs. Only Acuité (via SMERA) seriously plays here. Pricing, turnaround, and methodology are all built for large corporates.</p>
+        <div class="quote">"There is no Cred or Razorpay equivalent for credit ratings."</div>
+      </div>
+      <div class="pain-card">
+        <div class="pain-num">06</div>
+        <h4>ESG & climate ratings vacuum</h4>
+        <p>India's debt market is moving toward ESG-linked bonds. No domestic CRA has a credible standalone ESG ratings product. The category is wide open.</p>
+        <div class="quote">"The next ₹1,000 Cr in CRA revenue is climate-coloured."</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- OPPORTUNITIES -->
+<section id="opportunity" class="opp-section">
+  <div class="container">
+    <div class="section-label"><span class="line"></span>05 · The white space for ACER</div>
+    <h2 class="section-title">Where the <em>old brands can't follow</em>.</h2>
+    <p class="section-intro">
+      Six positioning territories the incumbents are structurally locked out of. Any one of these is enough to build a brand on. Two or three combined is a category.
+    </p>
+    <div class="opp-grid">
+      <div class="opp-card">
+        <div class="icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ff6b35" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+        </div>
+        <h4>Real-time, always-on ratings</h4>
+        <p>Static PDF reports are obsolete. Build a live dashboard. Webhooks. Mobile alerts. Treat ratings like a stock ticker, not a quarterly memo.</p>
+        <div class="opp-tag">Territory 01</div>
+      </div>
+      <div class="opp-card">
+        <div class="icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ff6b35" stroke-width="2"><path d="M3 12h4l3-9 4 18 3-9h4"/></svg>
+        </div>
+        <h4>Radical transparency</h4>
+        <p>Publish the methodology. Publish the analyst names. Publish dissenting opinions. The first CRA to open the black box wins the post-IL&FS generation.</p>
+        <div class="opp-tag">Territory 02</div>
+      </div>
+      <div class="opp-card">
+        <div class="icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ff6b35" stroke-width="2"><path d="M12 2L2 7v10l10 5 10-5V7L12 2z"/><path d="M2 7l10 5 10-5"/><path d="M12 22V12"/></svg>
+        </div>
+        <h4>MSME-first product design</h4>
+        <p>SaaS-priced ratings. 72-hour turnaround. Self-serve onboarding. The Razorpay of credit ratings, not the SBI.</p>
+        <div class="opp-tag">Territory 03</div>
+      </div>
+      <div class="opp-card">
+        <div class="icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ff6b35" stroke-width="2"><path d="M12 22s-8-4.5-8-11.8a8 8 0 0116 0c0 7.3-8 11.8-8 11.8z"/><circle cx="12" cy="10" r="3"/></svg>
+        </div>
+        <h4>ESG & climate-credit native</h4>
+        <p>Be the first Indian CRA where ESG isn't a side report — it's woven into the core methodology. Green bonds, transition finance, sustainability-linked debt.</p>
+        <div class="opp-tag">Territory 04</div>
+      </div>
+      <div class="opp-card">
+        <div class="icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ff6b35" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 9h6v6H9z"/></svg>
+        </div>
+        <h4>Investor-pays / subscription model</h4>
+        <p>Sidestep the issuer-pays conflict entirely. Charge institutional investors a subscription for independent ratings. SEBI is already nudging this direction.</p>
+        <div class="opp-tag">Territory 05</div>
+      </div>
+      <div class="opp-card">
+        <div class="icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ff6b35" stroke-width="2"><path d="M20 7L9 18l-5-5"/></svg>
+        </div>
+        <h4>A brand that actually has a voice</h4>
+        <p>Every CRA looks the same. Editorial tone, distinctive type, signature colour, a point of view. ACER can be the first credit brand people <em>like</em>.</p>
+        <div class="opp-tag">Territory 06</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ACER POSITIONING TEASER -->
+<section id="acer" class="acer-section">
+  <div class="container">
+    <div class="acer-hero">
+      <div class="section-label"><span class="line"></span>06 · What this means for ACER</div>
+      <h2>Build the credit brand <em>India trusts</em><br>because it earned the right to.</h2>
+      <p>The category is calcified, foreign-owned, and visually identical. The IL&FS hangover hasn't cleared. The MSME segment is starved. ESG is a vacuum. Every incumbent is trapped by either parent-company methodology or legacy reputation. ACER's launch window is wide open — if the brand is sharp.</p>
+
+      <div class="acer-pillars">
+        <div class="pillar">
+          <div class="n">PILLAR 01</div>
+          <h5>Trust by design</h5>
+          <p>Transparent methodology, open dissent, public analyst track records.</p>
+        </div>
+        <div class="pillar">
+          <div class="n">PILLAR 02</div>
+          <h5>Built for the next decade</h5>
+          <p>API-first ratings, real-time dashboards, MSME self-serve.</p>
+        </div>
+        <div class="pillar">
+          <div class="n">PILLAR 03</div>
+          <h5>ESG in the DNA</h5>
+          <p>Climate-credit as a core lens, not a footnote chapter.</p>
+        </div>
+        <div class="pillar">
+          <div class="n">PILLAR 04</div>
+          <h5>A brand with a voice</h5>
+          <p>Editorial design, distinct type, signature colour, point of view.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container-narrow">
+    <div class="lockup">ACER<span class="dot">.</span></div>
+    <div class="tagline">Phase 02 · Brand Identity Development · Next</div>
+    <div class="credits">
+      Research compiled May 2026 · Sources: SEBI, Wikipedia, agency reports, Business Standard, Bloomberg, NISM, Dvara Research.<br>
+      Designed for ACER Ratings · Confidential working document.
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Market share chart
+  const ctx = document.getElementById('marketShareChart').getContext('2d');
+  new Chart(ctx, {
+    type: 'doughnut',
+    data: {
+      labels: ['CRISIL', 'ICRA', 'CareEdge', 'India Ratings', 'Acuité', 'Brickwork', 'Infomerics'],
+      datasets: [{
+        data: [65, 13, 12, 8, 4, 2, 2],
+        backgroundColor: [
+          '#ff6b35',
+          '#c9a875',
+          '#6ec27d',
+          '#0072ce',
+          '#a8a29b',
+          '#5b6770',
+          '#3a3a3a'
+        ],
+        borderColor: '#181818',
+        borderWidth: 3
+      }]
+    },
+    options: {
+      responsive: true,
+      cutout: '60%',
+      plugins: {
+        legend: {
+          position: 'bottom',
+          labels: {
+            color: '#a8a29b',
+            font: { family: 'Inter', size: 12 },
+            padding: 14,
+            usePointStyle: true,
+            pointStyle: 'circle'
+          }
+        },
+        tooltip: {
+          callbacks: {
+            label: (c) => ` ${c.label}: ~${c.parsed}%`
+          }
+        }
+      }
+    }
+  });
+</script>
+
+</body>
+</html>
